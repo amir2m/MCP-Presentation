@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import {
   FileCode2,
   Copy,
@@ -14,8 +14,8 @@ import {
   MessageSquare,
   ChevronDown,
   ChevronUp,
-} from 'lucide-react';
-import { DebuggerTabId, ScenarioDefinition } from './types';
+} from "lucide-react";
+import { DebuggerTabId, ScenarioDefinition } from "./types";
 
 interface PayloadDebuggerProps {
   scenario: ScenarioDefinition;
@@ -31,49 +31,49 @@ interface TabConfig {
   labelEnglish: string;
   icon: React.ComponentType<{ className?: string }>;
   tag: string;
-  category: 'model' | 'mcp' | 'internal' | 'user';
+  category: "model" | "mcp" | "internal" | "user";
 }
 
 const TABS: TabConfig[] = [
   {
-    id: 'model-tool-call',
-    labelPersian: 'نمونه فراخوانی ابزار مدل',
-    labelEnglish: 'Illustrative Model Tool-Calling Representation',
+    id: "model-tool-call",
+    labelPersian: "نمونه فراخوانی ابزار مدل",
+    labelEnglish: "Illustrative Model Tool-Calling Representation",
     icon: Bot,
-    tag: 'رابط Host-LLM',
-    category: 'model',
+    tag: "رابط Host-LLM",
+    category: "model",
   },
   {
-    id: 'mcp-request',
-    labelPersian: 'درخواست رسمی tools/call',
-    labelEnglish: 'MCP JSON-RPC Request (_meta)',
+    id: "mcp-request",
+    labelPersian: "درخواست رسمی tools/call",
+    labelEnglish: "MCP JSON-RPC Request (_meta)",
     icon: Send,
-    tag: 'پروتکل MCP',
-    category: 'mcp',
+    tag: "پروتکل MCP",
+    category: "mcp",
   },
   {
-    id: 'server-sql',
-    labelPersian: 'اجرای داخلی ابزار در سرور',
-    labelEnglish: 'Server Internal Execution (Illustrative)',
+    id: "server-sql",
+    labelPersian: "اجرای داخلی ابزار در سرور",
+    labelEnglish: "Server Internal Execution (Illustrative)",
     icon: Database,
-    tag: 'سیستم خارجی',
-    category: 'internal',
+    tag: "سیستم خارجی",
+    category: "internal",
   },
   {
-    id: 'mcp-result',
-    labelPersian: 'پاسخ ابزار در پروتکل MCP',
-    labelEnglish: 'MCP Result Payload (complete)',
+    id: "mcp-result",
+    labelPersian: "پاسخ ابزار در پروتکل MCP",
+    labelEnglish: "MCP Result Payload (complete)",
     icon: Terminal,
-    tag: 'پروتکل MCP',
-    category: 'mcp',
+    tag: "پروتکل MCP",
+    category: "mcp",
   },
   {
-    id: 'final-response',
-    labelPersian: 'پاسخ نهایی مدل به کاربر',
-    labelEnglish: 'Final Model Natural Response',
+    id: "final-response",
+    labelPersian: "پاسخ نهایی مدل به کاربر",
+    labelEnglish: "Final Model Natural Response",
     icon: MessageSquare,
-    tag: 'خروجی نهایی',
-    category: 'user',
+    tag: "خروجی نهایی",
+    category: "user",
   },
 ];
 
@@ -81,47 +81,51 @@ export function PayloadDebugger({
   scenario,
   activeTab,
   onTabChange,
-  className = '',
+  className = "",
   isCollapsible = false,
 }: PayloadDebuggerProps) {
   const [copied, setCopied] = useState<boolean>(false);
   const [isOpen, setIsOpen] = useState<boolean>(true);
 
-  const getActiveContent = (): { code: string; banner: string; isJson: boolean } => {
+  const getActiveContent = (): {
+    code: string;
+    banner: string;
+    isJson: boolean;
+  } => {
     switch (activeTab) {
-      case 'model-tool-call':
+      case "model-tool-call":
         return {
           code: JSON.stringify(scenario.modelToolCallPayload, null, 2),
           banner:
-            'نمایش نمونه فراخوانی ابزار توسط مدل (Illustrative Model Tool-Calling Representation): این شیء بازنمایی قرارداد داده‌ای در رابط Host–Model است و ساختار دقیق آن وابسته به ارائه‌دهنده مدل (Anthropic / OpenAI / Gemini) است. این شیء پیام پروتکل MCP نیست!',
+            "نمایش نمونه فراخوانی ابزار توسط مدل (Illustrative Model Tool-Calling Representation): این شیء بازنمایی قرارداد داده‌ای در رابط Host–Model است و ساختار دقیق آن وابسته به ارائه‌دهنده مدل (Anthropic / OpenAI / Gemini) است. این شیء پیام پروتکل MCP نیست!",
           isJson: true,
         };
-      case 'mcp-request':
+      case "mcp-request":
         return {
           code: JSON.stringify(scenario.mcpRequestPayload, null, 2),
           banner:
-            'پیام رسمی پروتکل MCP JSON-RPC 2.0 با متد tools/call: ساخته‌شده توسط کلاینت MCP با فراداده الزامی _meta بر مبنای استاندارد مصوب ۲۰۲۶-۰۷-۲۸ (هسته مستقل از ترابری و بدون نشست).',
+            "پیام رسمی پروتکل MCP JSON-RPC 2.0 با متد tools/call: ساخته‌شده توسط کلاینت MCP با فراداده الزامی _meta بر مبنای استاندارد مصوب ۲۰۲۶-۰۷-۲۸ (هسته مستقل از ترابری و بدون نشست).",
           isJson: true,
         };
-      case 'server-sql':
+      case "server-sql":
         return {
           code: scenario.serverSql,
           banner:
-            'اجرای داخلی سرور — پیاده‌سازی نمونه ابزار (Server Internal Execution — Illustrative Implementation): پروتکل MCP به خودی خود دستور SQL اجرا نکرده و مقید به هیچ پایگاه‌داده‌ای نیست. استفاده از کوئری SQL در این سناریو، صرفاً یک پیاده‌سازی نمونه از منطق داخلی ابزار انبار است.',
+            "اجرای داخلی سرور — پیاده‌سازی نمونه ابزار (Server Internal Execution — Illustrative Implementation): پروتکل MCP به خودی خود دستور SQL اجرا نکرده و مقید به هیچ پایگاه‌داده‌ای نیست. استفاده از کوئری SQL در این سناریو، صرفاً یک پیاده‌سازی نمونه از منطق داخلی ابزار انبار است.",
           isJson: false,
         };
-      case 'mcp-result':
+      case "mcp-result":
         return {
           code: JSON.stringify(scenario.mcpResultPayload, null, 2),
           banner:
-            'پاسخ ابزار در مشخصات رسمی پروتکل MCP نسخه ۲۰۲۶-۰۷-۲۸: در صورت اجرای موفق حاوی تفکیک‌کننده رسمی resultType: complete است. توجه: صفر بودن موجودی، اجرای موفق است و هرگز خطای ابزار نیست! در زمان شکست ابزار نیز پرچم isError: true مطابق توصیه استاندارد (SHOULD) تنظیم می‌شود.',
+            "پاسخ ابزار در مشخصات رسمی پروتکل MCP نسخه ۲۰۲۶-۰۷-۲۸: در صورت اجرای موفق حاوی تفکیک‌کننده رسمی resultType: complete است. توجه: صفر بودن موجودی، اجرای موفق است و هرگز خطای ابزار نیست! در زمان شکست ابزار نیز پرچم isError: true مطابق توصیه استاندارد (SHOULD) تنظیم می‌شود.",
           isJson: true,
         };
-      case 'final-response':
+      case "final-response":
         return {
           code: scenario.finalModelResponse,
           banner:
-            'پاسخ نهایی مدل زبانی (Final Model Natural Response): مدل با استفاده از نتیجه بازگشتی ابزار در کانتکست، پاسخ نهایی را بر مبنای اطلاعات در دسترس به زبان فارسی برای کاربر تدوین می‌کند.',
+            "پاسخ نهایی مدل زبانی (Final Model Natural Response): مدل با استفاده از نتیجه بازگشتی ابزار در کانتکست، پاسخ نهایی را بر مبنای اطلاعات در دسترس به زبان فارسی برای کاربر تدوین می‌کند.",
           isJson: false,
         };
     }
@@ -144,7 +148,11 @@ export function PayloadDebugger({
         <div className="flex items-center gap-2.5">
           <FileCode2 className="w-4 h-4 text-cyan-400" />
           <h4 className="text-xs sm:text-sm font-bold text-white">
-            دیباگر فنی بارهای داده‌ای (<span className="font-mono text-cyan-300" dir="ltr">Payload Inspector</span>)
+            دیباگر فنی بارهای داده‌ای (
+            <span className="font-mono text-cyan-300" dir="ltr">
+              Payload Inspector
+            </span>
+            )
           </h4>
           <span className="text-[10px] text-slate-400 hidden sm:inline-block">
             تفکیک دقیق ۵ لایه تبادل داده
@@ -177,7 +185,11 @@ export function PayloadDebugger({
               onClick={() => setIsOpen(!isOpen)}
               className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
             >
-              {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              {isOpen ? (
+                <ChevronUp className="w-4 h-4" />
+              ) : (
+                <ChevronDown className="w-4 h-4" />
+              )}
             </button>
           )}
         </div>
@@ -187,7 +199,7 @@ export function PayloadDebugger({
         {isOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
+            animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
             className="overflow-hidden"
@@ -203,21 +215,21 @@ export function PayloadDebugger({
                     onClick={() => onTabChange(tab.id)}
                     className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-cyan-950/70 text-cyan-200 border border-cyan-500/50 shadow-sm'
-                        : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 border border-transparent'
+                        ? "bg-cyan-950/70 text-cyan-200 border border-cyan-500/50 shadow-sm"
+                        : "text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 border border-transparent"
                     }`}
                   >
                     <TabIcon
                       className={`w-3.5 h-3.5 ${
-                        isSelected ? 'text-cyan-400' : 'text-slate-500'
+                        isSelected ? "text-cyan-400" : "text-slate-500"
                       }`}
                     />
                     <span>{tab.labelPersian}</span>
                     <span
                       className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${
                         isSelected
-                          ? 'bg-cyan-900/60 text-cyan-300 border border-cyan-500/30'
-                          : 'bg-slate-800 text-slate-500'
+                          ? "bg-cyan-900/60 text-cyan-300 border border-cyan-500/30"
+                          : "bg-slate-800 text-slate-500"
                       }`}
                     >
                       {tab.tag}

@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import {
   ShieldCheck,
   ShieldX,
@@ -13,38 +13,42 @@ import {
   Terminal,
   FileCode,
   Info,
-} from 'lucide-react';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { SECURITY_POLICY_ITEMS } from './mockData';
-import { SecurityOperationId, SecurityPolicyItem } from './types';
+} from "lucide-react";
+import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
+import { SECURITY_POLICY_ITEMS } from "./mockData";
+import { SecurityOperationId, SecurityPolicyItem } from "./types";
 
 export function SecurityPolicySimulator() {
-  const [selectedOpId, setSelectedOpId] = useState<SecurityOperationId>('reorder_inventory');
+  const [selectedOpId, setSelectedOpId] =
+    useState<SecurityOperationId>("reorder_inventory");
   // State for the human confirmation gate on the CONFIRM operation
-  const [confirmedState, setConfirmedState] = useState<'pending' | 'approved' | 'rejected'>('pending');
+  const [confirmedState, setConfirmedState] = useState<
+    "pending" | "approved" | "rejected"
+  >("pending");
 
   const activeOp: SecurityPolicyItem =
-    SECURITY_POLICY_ITEMS.find((item) => item.id === selectedOpId) || SECURITY_POLICY_ITEMS[0];
+    SECURITY_POLICY_ITEMS.find((item) => item.id === selectedOpId) ||
+    SECURITY_POLICY_ITEMS[0];
 
   const handleSelectOp = (id: SecurityOperationId) => {
     setSelectedOpId(id);
-    setConfirmedState('pending');
+    setConfirmedState("pending");
   };
 
   const handleApprove = () => {
     // Hard programmatic guard: DENY operations can never be approved
-    if (activeOp.defaultDecision === 'DENY') return;
-    setConfirmedState('approved');
+    if (activeOp.defaultDecision === "DENY") return;
+    setConfirmedState("approved");
   };
 
   const handleReject = () => {
-    if (activeOp.defaultDecision === 'DENY') return;
-    setConfirmedState('rejected');
+    if (activeOp.defaultDecision === "DENY") return;
+    setConfirmedState("rejected");
   };
 
   const handleReset = () => {
-    setConfirmedState('pending');
+    setConfirmedState("pending");
   };
 
   return (
@@ -59,7 +63,8 @@ export function SecurityPolicySimulator() {
             </h4>
           </div>
           <p className="text-xs text-slate-300">
-            ارزیابی خط‌مشی مبتنی بر ریسک، اصل حداقل اختیارات (Least Privilege) و دروازه‌های تایید کاربر
+            ارزیابی خط‌مشی مبتنی بر ریسک، اصل حداقل اختیارات (Least Privilege) و
+            دروازه‌های تایید کاربر
           </p>
         </div>
 
@@ -76,11 +81,23 @@ export function SecurityPolicySimulator() {
 
           // Badges and colors per policy decision
           const badgeConfig =
-            item.defaultDecision === 'ALLOW'
-              ? { text: 'ALLOW', bg: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', icon: CheckCircle2 }
-              : item.defaultDecision === 'CONFIRM'
-              ? { text: 'CONFIRM (HITL)', bg: 'bg-amber-500/15 text-amber-300 border-amber-500/30', icon: UserCheck }
-              : { text: 'DENY', bg: 'bg-rose-500/15 text-rose-300 border-rose-500/30', icon: XCircle };
+            item.defaultDecision === "ALLOW"
+              ? {
+                  text: "ALLOW",
+                  bg: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+                  icon: CheckCircle2,
+                }
+              : item.defaultDecision === "CONFIRM"
+                ? {
+                    text: "CONFIRM (HITL)",
+                    bg: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+                    icon: UserCheck,
+                  }
+                : {
+                    text: "DENY",
+                    bg: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+                    icon: XCircle,
+                  };
 
           const BadgeIcon = badgeConfig.icon;
 
@@ -91,13 +108,15 @@ export function SecurityPolicySimulator() {
               onClick={() => handleSelectOp(item.id)}
               className={`p-3.5 rounded-xl border text-right transition-all duration-200 flex flex-col justify-between gap-3 ${
                 isSelected
-                  ? 'bg-indigo-950/50 border-cyan-500/50 shadow-md shadow-indigo-950/40'
-                  : 'bg-slate-900/40 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+                  ? "bg-indigo-950/50 border-cyan-500/50 shadow-md shadow-indigo-950/40"
+                  : "bg-slate-900/40 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800/40"
               }`}
             >
               <div className="space-y-1 w-full">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-white truncate">{item.name}</span>
+                  <span className="text-xs font-bold text-white truncate">
+                    {item.name}
+                  </span>
                   <span
                     className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono border ${badgeConfig.bg}`}
                     dir="ltr"
@@ -106,7 +125,10 @@ export function SecurityPolicySimulator() {
                     {badgeConfig.text}
                   </span>
                 </div>
-                <div className="text-[11px] font-mono text-cyan-400/80" dir="ltr">
+                <div
+                  className="text-[11px] font-mono text-cyan-400/80"
+                  dir="ltr"
+                >
                   {item.toolName}()
                 </div>
               </div>
@@ -135,8 +157,12 @@ export function SecurityPolicySimulator() {
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-center text-xs">
           {/* Stage 1: Intent */}
           <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 space-y-1">
-            <div className="text-[10px] text-slate-400 uppercase font-mono">Stage 1: Intent</div>
-            <div className="font-semibold text-slate-200">پیشنهاد مدل / درخواست کاربر</div>
+            <div className="text-[10px] text-slate-400 uppercase font-mono">
+              Stage 1: Intent
+            </div>
+            <div className="font-semibold text-slate-200">
+              پیشنهاد مدل / درخواست کاربر
+            </div>
             <div className="text-[10px] font-mono text-cyan-400" dir="ltr">
               call: {activeOp.toolName}
             </div>
@@ -144,50 +170,64 @@ export function SecurityPolicySimulator() {
 
           {/* Stage 2: Policy Check */}
           <div className="p-2.5 rounded-lg bg-indigo-950/40 border border-indigo-500/30 space-y-1">
-            <div className="text-[10px] text-indigo-400 uppercase font-mono">Stage 2: Policy Gate</div>
-            <div className="font-semibold text-white">ارزیابی سطح ریسک هاست</div>
-            <div className="text-[10px] text-indigo-300">{activeOp.riskLevelPersian}</div>
+            <div className="text-[10px] text-indigo-400 uppercase font-mono">
+              Stage 2: Policy Gate
+            </div>
+            <div className="font-semibold text-white">
+              ارزیابی سطح ریسک هاست
+            </div>
+            <div className="text-[10px] text-indigo-300">
+              {activeOp.riskLevelPersian}
+            </div>
           </div>
 
           {/* Stage 3: Decision */}
           <div
             className={`p-2.5 rounded-lg border space-y-1 ${
-              activeOp.defaultDecision === 'ALLOW'
-                ? 'bg-emerald-950/40 border-emerald-500/40'
-                : activeOp.defaultDecision === 'CONFIRM'
-                ? 'bg-amber-950/40 border-amber-500/40'
-                : 'bg-rose-950/40 border-rose-500/40'
+              activeOp.defaultDecision === "ALLOW"
+                ? "bg-emerald-950/40 border-emerald-500/40"
+                : activeOp.defaultDecision === "CONFIRM"
+                  ? "bg-amber-950/40 border-amber-500/40"
+                  : "bg-rose-950/40 border-rose-500/40"
             }`}
           >
-            <div className="text-[10px] uppercase font-mono text-slate-300">Stage 3: Decision</div>
+            <div className="text-[10px] uppercase font-mono text-slate-300">
+              Stage 3: Decision
+            </div>
             <div
               className={`font-bold ${
-                activeOp.defaultDecision === 'ALLOW'
-                  ? 'text-emerald-300'
-                  : activeOp.defaultDecision === 'CONFIRM'
-                  ? 'text-amber-300'
-                  : 'text-rose-300'
+                activeOp.defaultDecision === "ALLOW"
+                  ? "text-emerald-300"
+                  : activeOp.defaultDecision === "CONFIRM"
+                    ? "text-amber-300"
+                    : "text-rose-300"
               }`}
             >
               {activeOp.defaultDecision}
             </div>
-            <div className="text-[10px] text-slate-300">{activeOp.decisionPersian}</div>
+            <div className="text-[10px] text-slate-300">
+              {activeOp.decisionPersian}
+            </div>
           </div>
 
           {/* Stage 4: Outcome */}
           <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 space-y-1">
-            <div className="text-[10px] text-slate-400 uppercase font-mono">Stage 4: Execution</div>
-            <div className="font-semibold text-slate-200">وضعیت نهایی ابزار</div>
+            <div className="text-[10px] text-slate-400 uppercase font-mono">
+              Stage 4: Execution
+            </div>
+            <div className="font-semibold text-slate-200">
+              وضعیت نهایی ابزار
+            </div>
             <div className="text-[10px] text-slate-400">
-              {activeOp.defaultDecision === 'DENY'
-                ? 'مسدودسازی قطعی'
-                : activeOp.defaultDecision === 'CONFIRM'
-                ? confirmedState === 'approved'
-                  ? 'تایید شد و اجرا گردید'
-                  : confirmedState === 'rejected'
-                  ? 'توسط کاربر لغو شد'
-                  : 'در انتظار تایید اپراتور'
-                : 'اجرا شده'}
+              {activeOp.defaultDecision === "DENY"
+                ? "مسدودسازی قطعی"
+                : activeOp.defaultDecision === "CONFIRM"
+                  ? confirmedState === "approved"
+                    ? "تایید شد و اجرا گردید"
+                    : confirmedState === "rejected"
+                      ? "توسط کاربر لغو شد"
+                      : "در انتظار تایید اپراتور"
+                  : "اجرا شده"}
             </div>
           </div>
         </div>
@@ -217,14 +257,18 @@ export function SecurityPolicySimulator() {
 
               <div className="space-y-1 pt-2 border-t border-slate-800/80 text-[11px]">
                 <div className="text-slate-400">
-                  <strong className="text-slate-300">مرجع OWASP 2025:</strong>{' '}
+                  <strong className="text-slate-300">مرجع OWASP 2025:</strong>{" "}
                   <span className="font-mono text-cyan-300" dir="ltr">
                     {activeOp.owaspReference}
                   </span>
                 </div>
                 <div className="text-slate-400">
-                  <strong className="text-slate-300">منبع راهنمای پروتکل:</strong>{' '}
-                  <span className="text-slate-300">{activeOp.mcpSpecReference}</span>
+                  <strong className="text-slate-300">
+                    منبع راهنمای پروتکل:
+                  </strong>{" "}
+                  <span className="text-slate-300">
+                    {activeOp.mcpSpecReference}
+                  </span>
                 </div>
               </div>
             </div>
@@ -237,13 +281,16 @@ export function SecurityPolicySimulator() {
                     <FileCode className="w-3.5 h-3.5 text-cyan-400" />
                     پارامترهای ابزار (Payload):
                   </span>
-                  <span className="text-[10px] font-mono text-slate-400" dir="ltr">
+                  <span
+                    className="text-[10px] font-mono text-slate-400"
+                    dir="ltr"
+                  >
                     JSON-RPC arguments
                   </span>
                 </div>
 
                 <div
-                  className="p-2.5 rounded-lg bg-[#070B14] border border-slate-800 font-mono text-xs text-cyan-300 overflow-x-auto"
+                  className="text-left p-2.5 rounded-lg bg-[#070B14] border border-slate-800 font-mono text-xs text-cyan-300 overflow-x-auto"
                   dir="ltr"
                 >
                   <pre>{JSON.stringify(activeOp.mockPayload, null, 2)}</pre>
@@ -252,23 +299,29 @@ export function SecurityPolicySimulator() {
 
               {/* Action Simulation Controls */}
               <div className="pt-2 border-t border-slate-800/80">
-                {activeOp.defaultDecision === 'ALLOW' && (
+                {activeOp.defaultDecision === "ALLOW" && (
                   <div className="p-2.5 rounded-lg bg-emerald-950/20 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                     <span>{activeOp.mockOutcome}</span>
                   </div>
                 )}
 
-                {activeOp.defaultDecision === 'CONFIRM' && (
+                {activeOp.defaultDecision === "CONFIRM" && (
                   <div className="space-y-2.5">
-                    {confirmedState === 'pending' ? (
+                    {confirmedState === "pending" ? (
                       <div className="p-3 rounded-lg bg-amber-950/30 border border-amber-500/40 space-y-2">
                         <div className="flex items-center gap-2 text-amber-300 text-xs font-bold">
                           <UserCheck className="w-4 h-4 text-amber-400" />
-                          <span>دروازه تایید انسانی هاست (Host HITL Gate): آیا مجوز فراخوانی ابزار صادر شود؟</span>
+                          <span>
+                            دروازه تایید انسانی هاست (Host HITL Gate): آیا مجوز
+                            فراخوانی ابزار صادر شود؟
+                          </span>
                         </div>
                         <p className="text-[11px] text-slate-300">
-                          مطابق اصل حداقل اختیارات، فراخوانی create_procurement_ticket منوط به تایید مستقیم اپراتور در هاست است. پس از صدور مجوز، تیکت در سامانه تدارکات در وضعیت سازمانی AWAITING_APPROVAL ثبت خواهد شد.
+                          مطابق اصل حداقل اختیارات، فراخوانی
+                          create_procurement_ticket منوط به تایید مستقیم اپراتور
+                          در هاست است. پس از صدور مجوز، تیکت در سامانه تدارکات
+                          در وضعیت سازمانی AWAITING_APPROVAL ثبت خواهد شد.
                         </p>
                         <div className="flex items-center gap-2 pt-1">
                           <Button
@@ -289,11 +342,13 @@ export function SecurityPolicySimulator() {
                           </Button>
                         </div>
                       </div>
-                    ) : confirmedState === 'approved' ? (
+                    ) : confirmedState === "approved" ? (
                       <div className="p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-500/40 text-emerald-300 text-xs flex items-center justify-between">
                         <span className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                          مجوز فراخوانی ابزار توسط هاست صادر شد: تیکت PROC-2026-7741 در سامانه تدارکات با وضعیت سازمانی AWAITING_APPROVAL ثبت گردید.
+                          مجوز فراخوانی ابزار توسط هاست صادر شد: تیکت
+                          PROC-2026-7741 در سامانه تدارکات با وضعیت سازمانی
+                          AWAITING_APPROVAL ثبت گردید.
                         </span>
                         <button
                           type="button"
@@ -308,7 +363,8 @@ export function SecurityPolicySimulator() {
                       <div className="p-2.5 rounded-lg bg-rose-950/30 border border-rose-500/40 text-rose-300 text-xs flex items-center justify-between">
                         <span className="flex items-center gap-2">
                           <XCircle className="w-4 h-4 text-rose-400" />
-                          مجوز توسط اپراتور رد شد. فراخوانی ابزار لغو گردید و داده‌ای به سامانه تدارکات ارسال نشد.
+                          مجوز توسط اپراتور رد شد. فراخوانی ابزار لغو گردید و
+                          داده‌ای به سامانه تدارکات ارسال نشد.
                         </span>
                         <button
                           type="button"
@@ -323,14 +379,18 @@ export function SecurityPolicySimulator() {
                   </div>
                 )}
 
-                {activeOp.defaultDecision === 'DENY' && (
+                {activeOp.defaultDecision === "DENY" && (
                   <div className="p-3 rounded-lg bg-rose-950/30 border border-rose-500/50 text-rose-300 text-xs space-y-1.5">
                     <div className="flex items-center gap-2 font-bold text-rose-400">
                       <ShieldX className="w-4 h-4 text-rose-400" />
-                      <span>مسدودسازی قطعی توسط خط‌مشی هاست (Access Denied)</span>
+                      <span>
+                        مسدودسازی قطعی توسط خط‌مشی هاست (Access Denied)
+                      </span>
                     </div>
                     <p className="text-[11px] text-slate-300">
-                      هیچ دکمه‌ای برای تایید یا دور زدن این ممنوعیت تعبیه نشده است. فرمان‌های تخریبی ساختاری DDL طبق اصل Least Privilege در سیاست پیش‌فرض هاست مسدود هستند.
+                      هیچ دکمه‌ای برای تایید یا دور زدن این ممنوعیت تعبیه نشده
+                      است. فرمان‌های تخریبی ساختاری DDL طبق اصل Least Privilege
+                      در سیاست پیش‌فرض هاست مسدود هستند.
                     </p>
                   </div>
                 )}

@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import {
   CheckCircle2,
   FileCode,
@@ -9,15 +9,17 @@ import {
   Database,
   Sparkles,
   Terminal,
-} from 'lucide-react';
-import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
-import { SlidePresenterNotes } from '@/components/presentation/SlidePresenterNotes';
-import { CHAPTER_06_PRESENTER_NOTES } from './presenterNotes';
-import { CONSTANTS } from './mockData';
+} from "lucide-react";
+import { Card } from "@/components/ui/Card";
+import { Badge } from "@/components/ui/Badge";
+import { SlidePresenterNotes } from "@/components/presentation/SlidePresenterNotes";
+import { CHAPTER_06_PRESENTER_NOTES } from "./presenterNotes";
+import { CONSTANTS } from "./mockData";
 
 export function WhatIsApiSection() {
-  const [activeCodeTab, setActiveCodeTab] = useState<'openapi' | 'response'>('response');
+  const [activeCodeTab, setActiveCodeTab] = useState<"openapi" | "response">(
+    "response",
+  );
 
   return (
     <div className="space-y-8 max-w-5xl mx-auto" id="section-06-2-what-is-api">
@@ -34,11 +36,17 @@ export function WhatIsApiSection() {
         </div>
 
         <h3 className="text-2xl sm:text-4xl font-extrabold text-white">
-          آناتومی <span className="font-mono text-cyan-300" dir="ltr">API</span>: از قرارداد کلی نرم‌افزاری تا سبک‌های وب
+          آناتومی{" "}
+          <span className="font-mono text-cyan-300" dir="ltr">
+            API
+          </span>
+          : از قرارداد کلی نرم‌افزاری تا سبک‌های وب
         </h3>
 
         <p className="text-sm sm:text-base text-slate-300 max-w-3xl mx-auto leading-relaxed">
-          برای درک جایگاه پروتکل MCP، ابتدا باید مرز میان مفهوم کلی API، سبک معماری REST، و استاندارد توصیف قراردادهای وب (OpenAPI) را کالبدشکافی کنیم.
+          برای درک جایگاه پروتکل MCP، ابتدا باید مرز میان مفهوم کلی API، سبک
+          معماری REST، و استاندارد توصیف قراردادهای وب (OpenAPI) را کالبدشکافی
+          کنیم.
         </p>
       </div>
 
@@ -54,7 +62,9 @@ export function WhatIsApiSection() {
             Application Programming Interface
           </span>
           <p className="text-xs text-slate-300 leading-relaxed">
-            یک قرارداد صریح برای تعامل قطعات نرم‌افزاری با یکدیگر بدون نیاز به آگاهی از کدهای درونی. شامل APIهای سیستمی (POSIX)، کتابخانه‌های محلی، SDKها، gRPC، GraphQL و وب‌سرویس‌ها.
+            یک قرارداد صریح برای تعامل قطعات نرم‌افزاری با یکدیگر بدون نیاز به
+            آگاهی از کدهای درونی. شامل APIهای سیستمی (POSIX)، کتابخانه‌های محلی،
+            SDKها، gRPC، GraphQL و وب‌سرویس‌ها.
           </p>
           <div className="pt-2 border-t border-slate-800 text-[11px] text-cyan-300/80">
             نه هر API لزوماً تحت وب است و نه هر وب‌سرویسی REST است.
@@ -71,7 +81,9 @@ export function WhatIsApiSection() {
             Representational State Transfer (2000)
           </span>
           <p className="text-xs text-slate-300 leading-relaxed">
-            یک سبک معماری شبکه (توسط روی فیلدینگ) بر پایه منابع (Resources)، شناسه‌های یکتا (URI)، عملیات بدون حالت (Stateless) و متدهای استاندارد وب؛ نه صرفاً چند URL یا افعال HTTP.
+            یک سبک معماری شبکه (توسط روی فیلدینگ) بر پایه منابع (Resources)،
+            شناسه‌های یکتا (URI)، عملیات بدون حالت (Stateless) و متدهای
+            استاندارد وب؛ نه صرفاً چند URL یا افعال HTTP.
           </p>
           <div className="pt-2 border-t border-slate-800 text-[11px] text-indigo-300/80">
             ستون فقرات وب مدرن و ارتباطات کلاینت-سرور برای بیش از دو دهه.
@@ -88,7 +100,9 @@ export function WhatIsApiSection() {
             Machine-Readable Contract Standard
           </span>
           <p className="text-xs text-slate-300 leading-relaxed">
-            استاندارد معتبر برای تعریف ماشین‌خوان و دقیق قراردادهای HTTP API. اثبات می‌کند که وب‌سرویس‌های REST فاقد ساختار یا شمای ماشین‌خوان نیستند؛ بلکه چالش در نحوه اتصال به هوش مصنوعی است.
+            استاندارد معتبر برای تعریف ماشین‌خوان و دقیق قراردادهای HTTP API.
+            اثبات می‌کند که وب‌سرویس‌های REST فاقد ساختار یا شمای ماشین‌خوان
+            نیستند؛ بلکه چالش در نحوه اتصال به هوش مصنوعی است.
           </p>
           <div className="pt-2 border-t border-slate-800 text-[11px] text-emerald-300/80">
             قرارداد دقیق ورودی، خروجی و انواع داده‌ها را مستند می‌سازد.
@@ -97,7 +111,10 @@ export function WhatIsApiSection() {
       </div>
 
       {/* 3. Interactive Warehouse API Inspection Card */}
-      <Card variant="solid" className="p-6 sm:p-8 border-indigo-500/25 space-y-5">
+      <Card
+        variant="solid"
+        className="p-6 sm:p-8 border-indigo-500/25 space-y-5"
+      >
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
           <div className="flex items-center gap-2">
             <Database className="w-5 h-5 text-emerald-400" />
@@ -113,21 +130,21 @@ export function WhatIsApiSection() {
 
           <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#090E1A] border border-slate-800">
             <button
-              onClick={() => setActiveCodeTab('response')}
+              onClick={() => setActiveCodeTab("response")}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
-                activeCodeTab === 'response'
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                activeCodeTab === "response"
+                  ? "bg-emerald-600 text-white shadow-sm"
+                  : "text-slate-400 hover:text-slate-200"
               }`}
             >
               ۱. پاسخ نمونه HTTP (JSON)
             </button>
             <button
-              onClick={() => setActiveCodeTab('openapi')}
+              onClick={() => setActiveCodeTab("openapi")}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
-                activeCodeTab === 'openapi'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                activeCodeTab === "openapi"
+                  ? "bg-indigo-600 text-white shadow-sm"
+                  : "text-slate-400 hover:text-slate-200"
               }`}
             >
               ۲. شمای ماشین‌خوان OpenAPI
@@ -136,13 +153,16 @@ export function WhatIsApiSection() {
         </div>
 
         {/* Endpoint Call Pill */}
-        <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-2 font-mono text-xs" dir="ltr">
+        <div
+          className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-2 font-mono text-xs"
+          dir="ltr"
+        >
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">
               GET
             </span>
             <span className="text-slate-200">
-              {CONSTANTS.REST_ENDPOINT.replace('GET ', '')}
+              {CONSTANTS.REST_ENDPOINT.replace("GET ", "")}
             </span>
           </div>
           <Badge variant="success" size="sm">
@@ -152,13 +172,13 @@ export function WhatIsApiSection() {
 
         {/* Code Display */}
         <AnimatePresence mode="wait">
-          {activeCodeTab === 'response' ? (
+          {activeCodeTab === "response" ? (
             <motion.div
               key="response-tab"
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              className="p-4 rounded-xl bg-[#070b14] border border-slate-800 font-mono text-xs text-slate-200 overflow-x-auto"
+              className="text-left p-4 rounded-xl bg-[#070b14] border border-slate-800 font-mono text-xs text-slate-200 overflow-x-auto"
               dir="ltr"
             >
               <pre>
@@ -181,7 +201,7 @@ export function WhatIsApiSection() {
               className="p-4 rounded-xl bg-[#070b14] border border-slate-800 font-mono text-xs text-slate-200 overflow-x-auto"
               dir="ltr"
             >
-              <pre>
+              <pre className="text-left">
                 <code>{`openapi: 3.1.0
 info:
   title: Warehouse Inventory Service
@@ -218,7 +238,9 @@ paths:
         <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-300 leading-relaxed flex items-center gap-2.5">
           <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
           <span>
-            وب‌سرویس انبار سال‌هاست که با بالاترین کیفیت وظیفه خود را انجام می‌دهد. سیستم‌های سازمان مشکلی در ارائه سرویس ندارند؛ چالش از زمانی آغاز می‌شود که مدل‌های زبانی هوش مصنوعی دینامیک وارد معادله می‌شوند.
+            وب‌سرویس انبار سال‌هاست که با بالاترین کیفیت وظیفه خود را انجام
+            می‌دهد. سیستم‌های سازمان مشکلی در ارائه سرویس ندارند؛ چالش از زمانی
+            آغاز می‌شود که مدل‌های زبانی هوش مصنوعی دینامیک وارد معادله می‌شوند.
           </span>
         </div>
       </Card>

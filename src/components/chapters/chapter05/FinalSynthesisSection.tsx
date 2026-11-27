@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import {
   MessageSquare,
   Bot,
@@ -9,24 +9,29 @@ import {
   ArrowLeft,
   RotateCcw,
   Layers,
-} from 'lucide-react';
-import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
-import { SlidePresenterNotes } from '@/components/presentation/SlidePresenterNotes';
-import { CHAPTER_05_PRESENTER_NOTES } from './presenterNotes';
-import { CONSTANTS, SCENARIOS } from './mockData';
-import { RequestLifecycleSimulator } from './RequestLifecycleSimulator';
+} from "lucide-react";
+import { Card } from "@/components/ui/Card";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { SlidePresenterNotes } from "@/components/presentation/SlidePresenterNotes";
+import { CHAPTER_05_PRESENTER_NOTES } from "./presenterNotes";
+import { CONSTANTS, SCENARIOS } from "./mockData";
+import { RequestLifecycleSimulator } from "./RequestLifecycleSimulator";
 
 interface FinalSynthesisSectionProps {
   onSelectChapter?: (chapterId: number) => void;
 }
 
-export function FinalSynthesisSection({ onSelectChapter }: FinalSynthesisSectionProps) {
+export function FinalSynthesisSection({
+  onSelectChapter,
+}: FinalSynthesisSectionProps) {
   const [showFullSimulator, setShowFullSimulator] = useState<boolean>(false);
 
   return (
-    <div className="space-y-8 max-w-5xl mx-auto" id="section-05-6-final-synthesis">
+    <div
+      className="space-y-8 max-w-5xl mx-auto"
+      id="section-05-6-final-synthesis"
+    >
       {/* 1. Header with Badges */}
       <div className="text-center space-y-3">
         <Badge variant="cyan" size="md">
@@ -34,14 +39,16 @@ export function FinalSynthesisSection({ onSelectChapter }: FinalSynthesisSection
         </Badge>
 
         <h3 className="text-2xl sm:text-4xl font-extrabold text-white">
-          تولید پاسخ طبیعی مدل و مرور چرخه حیات درخواست در{' '}
+          تولید پاسخ طبیعی مدل و مرور چرخه حیات درخواست در{" "}
           <span className="font-mono text-cyan-300" dir="ltr">
             MCP
           </span>
         </h3>
 
         <p className="text-sm sm:text-base text-slate-300 max-w-3xl mx-auto leading-relaxed">
-          به انتهای چرخه رسیدیم: مدل زبانی با استفاده از نتیجه بازگشتی ابزار در کانتکست، پاسخ نهایی را بر مبنای اطلاعات در دسترس برای کاربر تدوین می‌کند.
+          به انتهای چرخه رسیدیم: مدل زبانی با استفاده از نتیجه بازگشتی ابزار در
+          کانتکست، پاسخ نهایی را بر مبنای اطلاعات در دسترس برای کاربر تدوین
+          می‌کند.
         </p>
       </div>
 
@@ -85,11 +92,18 @@ export function FinalSynthesisSection({ onSelectChapter }: FinalSynthesisSection
                 مدل زبانی (مستند به داده‌های ابزار):
               </span>
               <p className="font-semibold text-slate-100 leading-relaxed">
-                {SCENARIOS['scenario-a'].finalModelResponse}
+                {SCENARIOS["scenario-a"].finalModelResponse}
               </p>
               <div className="pt-2 border-t border-cyan-500/20 flex items-center justify-between text-[11px] text-slate-400">
-                <span>شناسه مرجع انبار: <code className="text-cyan-300 font-mono">{CONSTANTS.INVENTORY_ID}</code></span>
-                <span className="text-emerald-400 font-medium">وضعیت: مستند و اعتبارسنجی‌شده</span>
+                <span>
+                  شناسه مرجع انبار:{" "}
+                  <code className="text-cyan-300 font-mono">
+                    {CONSTANTS.INVENTORY_ID}
+                  </code>
+                </span>
+                <span className="text-emerald-400 font-medium">
+                  وضعیت: مستند و اعتبارسنجی‌شده
+                </span>
               </div>
             </div>
           </div>
@@ -102,14 +116,25 @@ export function FinalSynthesisSection({ onSelectChapter }: FinalSynthesisSection
             مرور خط سیر چرخه رفت و برگشت درخواست (۸ مرحله کلیدی):
           </h5>
 
-          <div className="space-y-2 font-mono text-[11px] text-slate-400" dir="ltr">
+          <div
+            className="space-y-2 font-mono text-[11px] text-slate-400"
+            dir="ltr"
+          >
             <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center gap-2 overflow-x-auto text-indigo-300">
-              <span className="font-bold text-slate-400 shrink-0">Forward:</span>
-              <span>User &rarr; Host &rarr; LLM &rarr; Host &rarr; MCP Client &rarr; MCP Server &rarr; External DB</span>
+              <span className="font-bold text-slate-400 shrink-0">
+                Forward:
+              </span>
+              <span>
+                User &rarr; Host &rarr; LLM &rarr; Host &rarr; MCP Client &rarr;
+                MCP Server &rarr; External DB
+              </span>
             </div>
             <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center gap-2 overflow-x-auto text-cyan-300">
               <span className="font-bold text-slate-400 shrink-0">Return:</span>
-              <span>External DB &rarr; MCP Server &rarr; MCP Client &rarr; Host &rarr; LLM Context &rarr; User</span>
+              <span>
+                External DB &rarr; MCP Server &rarr; MCP Client &rarr; Host
+                &rarr; LLM Context &rarr; User
+              </span>
             </div>
           </div>
         </div>
@@ -122,12 +147,14 @@ export function FinalSynthesisSection({ onSelectChapter }: FinalSynthesisSection
             onClick={() => setShowFullSimulator(!showFullSimulator)}
             className="text-xs gap-2"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-cyan-400" />
-            <span>
-              {showFullSimulator
-                ? 'بستن شبیه‌ساز کامل تعاملی'
-                : 'باز کردن شبیه‌ساز تعاملی کامل چرخه حیات (۸ مرحله‌ای)'}
-            </span>
+            <div className="flex">
+              <RotateCcw className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="mr-4">
+                {showFullSimulator
+                  ? "بستن شبیه‌ساز کامل تعاملی"
+                  : "باز کردن شبیه‌ساز تعاملی کامل چرخه حیات (۸ مرحله‌ای)"}
+              </span>
+            </div>
           </Button>
         </div>
 
@@ -136,7 +163,7 @@ export function FinalSynthesisSection({ onSelectChapter }: FinalSynthesisSection
           {showFullSimulator && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
+              animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3 }}
               className="pt-4 overflow-hidden"
@@ -165,11 +192,15 @@ export function FinalSynthesisSection({ onSelectChapter }: FinalSynthesisSection
           </Badge>
 
           <h3 className="text-xl sm:text-2xl font-bold text-white leading-relaxed">
-            «شما چرخه حیات کامل یک درخواست را در پروتکل باز و استاندارد MCP مشاهده کردید. اما اکنون یک پرسش اساسی در ذهن هر مهندس نرم‌افزار شکل می‌گیرد: چرا از وب‌سرویس‌های متداول مانند REST API، یا قابلیت‌های سنتی Function Calling استفاده نکنیم؟ برتری معماری MCP در کجاست؟»
+            «شما چرخه حیات کامل یک درخواست را در پروتکل باز و استاندارد MCP
+            مشاهده کردید. اما اکنون یک پرسش اساسی در ذهن هر مهندس نرم‌افزار شکل
+            می‌گیرد: چرا از وب‌سرویس‌های متداول مانند REST API، یا قابلیت‌های
+            سنتی Function Calling استفاده نکنیم؟ برتری معماری MCP در کجاست؟»
           </h3>
 
           <p className="text-slate-400 text-sm">
-            در فصل ششم، ماتریس تحلیل تفاوت‌ها، استقلال از مدل ارائه‌دهنده، امنیت و قابلیت حمل را در برابر روش‌های سفارشی بررسی خواهیم کرد.
+            در فصل ششم، ماتریس تحلیل تفاوت‌ها، استقلال از مدل ارائه‌دهنده، امنیت
+            و قابلیت حمل را در برابر روش‌های سفارشی بررسی خواهیم کرد.
           </p>
 
           <div className="pt-4 flex justify-center">
@@ -179,7 +210,9 @@ export function FinalSynthesisSection({ onSelectChapter }: FinalSynthesisSection
               onClick={() => onSelectChapter?.(6)}
               className="gap-3 shadow-lg shadow-cyan-500/25 px-8 py-3 text-base font-bold"
             >
-              <span>ورود به فصل ششم: مقایسه MCP با REST API و روش‌های سنتی</span>
+              <span>
+                ورود به فصل ششم: مقایسه MCP با REST API و روش‌های سنتی
+              </span>
               <ArrowLeft className="w-5 h-5" />
             </Button>
           </div>

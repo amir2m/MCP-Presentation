@@ -1,31 +1,27 @@
-'use client';
+"use client";
 
-import React from 'react';
-import {
-  Send,
-  CheckCircle2,
-} from 'lucide-react';
-import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
-import { SlidePresenterNotes } from '@/components/presentation/SlidePresenterNotes';
-import { CHAPTER_05_PRESENTER_NOTES } from './presenterNotes';
-import { CONSTANTS } from './mockData';
+import React from "react";
+import { Send, CheckCircle2 } from "lucide-react";
+import { Card } from "@/components/ui/Card";
+import { Badge } from "@/components/ui/Badge";
+import { SlidePresenterNotes } from "@/components/presentation/SlidePresenterNotes";
+import { CHAPTER_05_PRESENTER_NOTES } from "./presenterNotes";
+import { CONSTANTS } from "./mockData";
 
 export function ProtocolDispatchSection() {
-
   const requestJson = {
-    jsonrpc: '2.0',
+    jsonrpc: "2.0",
     id: CONSTANTS.REQUEST_ID,
-    method: 'tools/call',
+    method: "tools/call",
     params: {
       name: CONSTANTS.TOOL_NAME,
       arguments: {
         sku: CONSTANTS.SKU,
       },
       _meta: {
-        'io.modelcontextprotocol/protocolVersion': CONSTANTS.PROTOCOL_VERSION,
-        'io.modelcontextprotocol/clientCapabilities': {},
-        'io.modelcontextprotocol/clientInfo': {
+        "io.modelcontextprotocol/protocolVersion": CONSTANTS.PROTOCOL_VERSION,
+        "io.modelcontextprotocol/clientCapabilities": {},
+        "io.modelcontextprotocol/clientInfo": {
           name: CONSTANTS.CLIENT_NAME,
           version: CONSTANTS.CLIENT_VERSION,
         },
@@ -34,7 +30,10 @@ export function ProtocolDispatchSection() {
   };
 
   return (
-    <div className="space-y-8 max-w-5xl mx-auto" id="section-05-3-protocol-dispatch">
+    <div
+      className="space-y-8 max-w-5xl mx-auto"
+      id="section-05-3-protocol-dispatch"
+    >
       {/* 1. Header with Badges */}
       <div className="text-center space-y-3">
         <Badge variant="cyan" size="md">
@@ -42,18 +41,20 @@ export function ProtocolDispatchSection() {
         </Badge>
 
         <h3 className="text-2xl sm:text-4xl font-extrabold text-white">
-          فرمول‌بندی درخواست رسمی{' '}
+          فرمول‌بندی درخواست رسمی{" "}
           <span className="font-mono text-cyan-300" dir="ltr">
             tools/call
-          </span>{' '}
-          با فراداده‌های الزامی{' '}
+          </span>{" "}
+          با فراداده‌های الزامی{" "}
           <span className="font-mono text-indigo-300" dir="ltr">
             _meta
           </span>
         </h3>
 
         <p className="text-sm sm:text-base text-slate-300 max-w-3xl mx-auto leading-relaxed">
-          اینجا پروتکل MCP متولد می‌شود: کلاینت MCP اختصاصی هاست، خروجی مدل را به یک فریم خوداتکای JSON-RPC 2.0 با فراداده‌های استاندارد نسخه ۲۰۲۶-۰۷-۲۸ تبدیل کرده و به سمت سرور شلیک می‌کند.
+          اینجا پروتکل MCP متولد می‌شود: کلاینت MCP اختصاصی هاست، خروجی مدل را
+          به یک فریم خوداتکای JSON-RPC 2.0 با فراداده‌های استاندارد نسخه
+          ۲۰۲۶-۰۷-۲۸ تبدیل کرده و به سمت سرور شلیک می‌کند.
         </p>
       </div>
 
@@ -78,7 +79,7 @@ export function ProtocolDispatchSection() {
         </div>
 
         {/* JSON Code Box */}
-        <div className="space-y-2">
+        <div className="text-left space-y-2">
           <pre
             dir="ltr"
             className="font-mono text-xs sm:text-[13px] text-cyan-300/90 leading-relaxed overflow-x-auto p-4 rounded-xl bg-slate-950/90 border border-slate-800"
@@ -95,7 +96,8 @@ export function ProtocolDispatchSection() {
               شناسه یکتا ({CONSTANTS.REQUEST_ID})
             </span>
             <p className="text-slate-400 leading-relaxed">
-              جهت تطبیق ناهمگام پاسخ سرور با درخواست ارسالی کلاینت در محیط‌های مالتی‌پلکس.
+              جهت تطبیق ناهمگام پاسخ سرور با درخواست ارسالی کلاینت در محیط‌های
+              مالتی‌پلکس.
             </p>
           </div>
 
@@ -105,7 +107,8 @@ export function ProtocolDispatchSection() {
               فراداده الزامی _meta
             </span>
             <p className="text-slate-400 leading-relaxed">
-              حمل الزامی نسخه پروتکل (2026-07-28) و قابلیت‌های کلاینت بر پایه هسته بدون نشست.
+              حمل الزامی نسخه پروتکل (2026-07-28) و قابلیت‌های کلاینت بر پایه
+              هسته بدون نشست.
             </p>
           </div>
 
@@ -115,7 +118,8 @@ export function ProtocolDispatchSection() {
               استقلال کامل از ترابری
             </span>
             <p className="text-slate-400 leading-relaxed">
-              این ساختار معنایی، چه روی لوله‌های محلی STDIO فرستاده شود و چه بدنه HTTP POST، یکسان است.
+              این ساختار معنایی، چه روی لوله‌های محلی STDIO فرستاده شود و چه
+              بدنه HTTP POST، یکسان است.
             </p>
           </div>
         </div>
